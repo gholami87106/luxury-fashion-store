@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #07090e;
+  --bg-midnight: #0b101b;
+  --bg-card: #101624;
+  --gold-primary: #d4af37;
+  --gold-light: #f0d78c;
+  --gold-deep: #a6821c;
+  --text-silk: #f8fafc;
+  --text-silver: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07090e;
+  color: #f8fafc;
+}
+
+body {
+  font-family: "Vazirmatn", "IRANSans", "Tahoma", sans-serif;
+  background: radial-gradient(
+      circle at 50% 0%,
+      rgba(212, 175, 55, 0.07) 0%,
+      rgba(11, 16, 27, 0.92) 38%,
+      #07090e 100%
+    ),
+    #07090e;
+  color: #f8fafc;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-luxury {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+}
+
+/* Custom Dark & Champagne Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
+}
+
+/* Frosted Glass Surfaces */
+.glass-header {
+  background: rgba(7, 9, 14, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 24, 39, 0.82) 0%,
+    rgba(10, 14, 23, 0.92) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-gold-card {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 26, 42, 0.88) 0%,
+    rgba(8, 11, 18, 0.96) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* Champagne Gold Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f5e2a8 0%, #d4af37 50%, #b58d22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Champagne Gold Interactive CTA Button */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ebd189 0%, #d4af37 50%, #b88f23 100%);
+  color: #07090e;
+  font-weight: 700;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.45);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-24deg);
+  transition: left 0.65s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -8px rgba(212, 175, 55, 0.62);
+  filter: brightness(1.04);
+}
+
+.btn-gold:hover::after {
+  left: 145%;
+}
+
+.btn-gold:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Subtle Logo Crown Glow Animation */
+@keyframes crownFloatGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+    transform: translateY(0px);
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(240, 215, 140, 0.72));
+    transform: translateY(-1.5px);
+  }
+}
+
+.logo-crown-animate {
+  animation: crownFloatGlow 3.8s ease-in-out infinite;
+}
+
+/* Smooth Page & Drawer Animations */
+@keyframes pageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-left {
+  animation: slideInLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-image {
+  animation: heroZoom 6s ease-out forwards;
+}
