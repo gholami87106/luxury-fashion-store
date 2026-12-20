@@ -9,6 +9,7 @@ import {
   Menu,
   Search,
   Settings2,
+  Share2,
   ShoppingBag,
   Sparkles,
   User,
@@ -39,6 +40,7 @@ export default function Header() {
     onlyDiscounted,
     setOnlyDiscounted,
     resetCatalogFilters,
+    showToast,
   } = useStore();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -130,24 +132,45 @@ export default function Header() {
       {/* Top Luxury Strip */}
       <div className="border-b border-white/[0.05] bg-[#05070B]/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>
+          <div className="flex items-center gap-2 truncate">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              آنلاین
+            </span>
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 hidden sm:inline" />
+            <span className="truncate">
               ارسال رایگان VIP برای سفارش‌های بالای ۵ میلیون تومان • کالکشن نمونه ۲۰۲۶
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(window.location.origin);
+                  showToast("لینک آنلاین فروشگاه کپی شد!", "success");
+                } catch {
+                  showToast(window.location.origin, "info");
+                }
+              }}
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#E5C76B] transition-colors font-medium"
+              title="کپی آدرس آنلاین فروشگاه"
+            >
+              <Share2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>کپی لینک سایت</span>
+            </button>
+            <span className="hidden md:inline text-white/15">|</span>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 text-[#E5C76B] hover:text-white transition-colors font-medium"
+              className="hidden md:inline-flex items-center gap-1.5 text-[#E5C76B] hover:text-white transition-colors font-medium"
             >
               <Settings2 className="w-3.5 h-3.5" />
               <span>پنل مدیریت محصولات</span>
             </Link>
-            <span className="text-white/15">|</span>
+            <span className="hidden md:inline text-white/15">|</span>
             <Link
               href="/contact"
-              className="hover:text-[#E5C76B] transition-colors"
+              className="hidden md:inline hover:text-[#E5C76B] transition-colors"
             >
               پشتیبانی اختصاصی ۲۴/۷
             </Link>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
@@ -7,10 +7,25 @@ import { products, type Product } from "@/db/schema";
 import { ensureDbReady } from "@/db/ensure-db";
 import { asc, desc } from "drizzle-orm";
 
+export const viewport: Viewport = {
+  themeColor: "#07090E",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: "FASHION – LUXURY STYLE | فروشگاه اینترنتی لباس برند و لوکس",
   description:
     "جدیدترین کالکشن لباس‌های برند و خاص زنانه و مردانه، هودی، پالتو، کاپشن و اکسسوری لوکس با طراحی مدرن و مینیمال.",
+  manifest: "/manifest.json",
+  openGraph: {
+    title: "FASHION – LUXURY STYLE | فروشگاه اینترنتی لباس برند و لوکس",
+    description:
+      "استایل خاص، اعتماد به نفس بیشتر • مشاهده و خرید آنلاین جدیدترین کالکشن لباس‌های برند زنانه و مردانه.",
+    type: "website",
+    locale: "fa_IR",
+    images: ["/images/hero-1.jpg"],
+  },
 };
 
 export const dynamic = "force-dynamic";

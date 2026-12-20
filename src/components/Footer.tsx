@@ -176,6 +176,14 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/demo"
+                  className="text-[#E5C76B] hover:text-[#F0D78C] font-medium transition-colors"
+                >
+                  معرفی امکانات نمونه‌کار (دمو)
+                </Link>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={() => jumpToCollection({ gender: "women" })}
